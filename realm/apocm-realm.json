@@ -1,0 +1,319 @@
+{
+  "realm": "apocm",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "bruteForceProtected": true,
+  "passwordPolicy": "length(12)",
+  "accessTokenLifespan": 300,
+  "roles": {
+    "realm": [
+      {
+        "name": "participant",
+        "description": "Employee who may submit feedback"
+      },
+      {
+        "name": "evaluator",
+        "description": "Manager who may open rounds and read results"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "apocm-participant",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "redirectUris": [
+        "https://participant.localhost/*"
+      ],
+      "webOrigins": [
+        "https://participant.localhost"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "https://participant.localhost/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "audience apocm-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "apocm-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "apocm-evaluator",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "redirectUris": [
+        "https://evaluator.localhost/*"
+      ],
+      "webOrigins": [
+        "https://evaluator.localhost"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "https://evaluator.localhost/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "audience apocm-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "apocm-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "participant01",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "participant01@example.invalid",
+      "firstName": "participant01",
+      "lastName": "Dev",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-change-me",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "participant"
+      ]
+    },
+    {
+      "username": "participant02",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "participant02@example.invalid",
+      "firstName": "participant02",
+      "lastName": "Dev",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-change-me",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "participant"
+      ]
+    },
+    {
+      "username": "participant03",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "participant03@example.invalid",
+      "firstName": "participant03",
+      "lastName": "Dev",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-change-me",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "participant"
+      ]
+    },
+    {
+      "username": "participant04",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "participant04@example.invalid",
+      "firstName": "participant04",
+      "lastName": "Dev",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-change-me",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "participant"
+      ]
+    },
+    {
+      "username": "participant05",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "participant05@example.invalid",
+      "firstName": "participant05",
+      "lastName": "Dev",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-change-me",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "participant"
+      ]
+    },
+    {
+      "username": "participant06",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "participant06@example.invalid",
+      "firstName": "participant06",
+      "lastName": "Dev",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-change-me",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "participant"
+      ]
+    },
+    {
+      "username": "participant07",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "participant07@example.invalid",
+      "firstName": "participant07",
+      "lastName": "Dev",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-change-me",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "participant"
+      ]
+    },
+    {
+      "username": "participant08",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "participant08@example.invalid",
+      "firstName": "participant08",
+      "lastName": "Dev",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-change-me",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "participant"
+      ]
+    },
+    {
+      "username": "participant09",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "participant09@example.invalid",
+      "firstName": "participant09",
+      "lastName": "Dev",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-change-me",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "participant"
+      ]
+    },
+    {
+      "username": "participant10",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "participant10@example.invalid",
+      "firstName": "participant10",
+      "lastName": "Dev",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-change-me",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "participant"
+      ]
+    },
+    {
+      "username": "participant11",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "participant11@example.invalid",
+      "firstName": "participant11",
+      "lastName": "Dev",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-change-me",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "participant"
+      ]
+    },
+    {
+      "username": "participant12",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "participant12@example.invalid",
+      "firstName": "participant12",
+      "lastName": "Dev",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-change-me",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "participant"
+      ]
+    },
+    {
+      "username": "evaluator01",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "evaluator01@example.invalid",
+      "firstName": "evaluator01",
+      "lastName": "Dev",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-only-change-me",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "evaluator"
+      ]
+    }
+  ]
+}
