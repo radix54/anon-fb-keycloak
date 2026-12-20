@@ -5,22 +5,35 @@
 Keycloak image with the apocm realm: roles, the two public clients and development users.
 
 Part of the anonymous feedback system (anon-fb). See the architecture and
-crypto protocol spec for the design; decision numbers (D1-D20) refer to it.
+crypto protocol spec for the design; decision numbers (D1-D21) refer to it.
 
+## Contents
 
-    ## Contents
+| Path | Contents |
+| --- | --- |
+| `Dockerfile` | Keycloak with the realm imported at start-up |
+| `realm/apocm-realm.json` | Realm `apocm`: roles, clients `apocm-participant` and `apocm-evaluator`, audience `apocm-api`, Ed25519 signing |
+| `docker-entrypoint.sh` | Reads Docker secrets into the variables Keycloak expects |
+| `keycloak-init.sh` | One-shot check run by the `keycloak-init` Compose service (below) |
 
-    | Path | Contents |
-    | --- | --- |
-    | `Dockerfile` | Keycloak with the realm imported at start-up |
-    | `realm/apocm-realm.json` | Realm `apocm`: roles, clients `apocm-participant` and `apocm-evaluator`, audience `apocm-api` |
-    | `docker-entrypoint.sh` | Reads Docker secrets into the variables Keycloak expects |
+**The users in the realm file are for development only** (12 Participants, so
+R_MIN = 10 can be met, and 1 Evaluator). Remove them before any real deployment.
 
-    **The users in the realm file are for development only** (12 Participants, so
-    R_MIN = 10 can be met, and 1 Evaluator). Remove them before any real deployment.
+Pin `KEYCLOAK_VERSION` to the release you test against.
 
-    Pin `KEYCLOAK_VERSION` to the release you test against.
+## Token signatures (D21)
 
+Tokens are signed with EdDSA over Ed25519 only:
+
+- The realm declares its key providers itself: `eddsa-generated` (Ed25519),
+  `hmac-generated` (HS512, Keycloak-internal) and `aes-generated` (Keycloak-internal).
+  Declaring them stops Keycloak from generating its default signing keys.
+- `defaultSignatureAlgorithm` and both clients' `access.token.signed.response.alg` and
+  `id.token.signed.response.alg` are `EdDSA`.
+- `keycloak-init.sh` does the same for the `master` realm, which a realm file cannot
+  configure, deletes any other signing key provider in both realms, and exits non-zero if
+  either realm still publishes a key of another type. Keycloak can add fallback keys later,
+  so the check runs at every start.
 
 ## Development
 

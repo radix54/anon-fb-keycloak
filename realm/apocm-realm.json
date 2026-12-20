@@ -6,6 +6,7 @@
   "bruteForceProtected": true,
   "passwordPolicy": "length(12)",
   "accessTokenLifespan": 300,
+  "defaultSignatureAlgorithm": "EdDSA",
   "roles": {
     "realm": [
       {
@@ -34,7 +35,9 @@
       ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
-        "post.logout.redirect.uris": "https://participant.localhost/*"
+        "post.logout.redirect.uris": "https://participant.localhost/*",
+        "access.token.signed.response.alg": "EdDSA",
+        "id.token.signed.response.alg": "EdDSA"
       },
       "protocolMappers": [
         {
@@ -64,7 +67,9 @@
       ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
-        "post.logout.redirect.uris": "https://evaluator.localhost/*"
+        "post.logout.redirect.uris": "https://evaluator.localhost/*",
+        "access.token.signed.response.alg": "EdDSA",
+        "id.token.signed.response.alg": "EdDSA"
       },
       "protocolMappers": [
         {
@@ -315,5 +320,63 @@
         "evaluator"
       ]
     }
-  ]
+  ],
+  "components": {
+    "org.keycloak.keys.KeyProvider": [
+      {
+        "name": "eddsa-generated",
+        "providerId": "eddsa-generated",
+        "subComponents": {},
+        "config": {
+          "priority": [
+            "100"
+          ],
+          "enabled": [
+            "true"
+          ],
+          "active": [
+            "true"
+          ],
+          "eddsaEllipticCurveKey": [
+            "Ed25519"
+          ]
+        }
+      },
+      {
+        "name": "hmac-generated-hs512",
+        "providerId": "hmac-generated",
+        "subComponents": {},
+        "config": {
+          "priority": [
+            "100"
+          ],
+          "enabled": [
+            "true"
+          ],
+          "active": [
+            "true"
+          ],
+          "algorithm": [
+            "HS512"
+          ]
+        }
+      },
+      {
+        "name": "aes-generated",
+        "providerId": "aes-generated",
+        "subComponents": {},
+        "config": {
+          "priority": [
+            "100"
+          ],
+          "enabled": [
+            "true"
+          ],
+          "active": [
+            "true"
+          ]
+        }
+      }
+    ]
+  }
 }
